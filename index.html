@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FRANS BURGER — Haqiqiy Ta'm va Tezkor Yetkazib Berish</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- DaisyUI & Tailwind CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/daisyui@4.12.14/dist/full.min.css"
+    rel="stylesheet"
+    type="text/css"
+  />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brandBlack: "#111111",
+            brandDark: "#181818",
+            brandOrange: "#FF9900",
+            brandRed: "#E32636",
+          },
+          fontFamily: {
+            display: ["'Bebas Neue'", "sans-serif"],
+            sans: ["'Plus Jakarta Sans'", "sans-serif"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body class="bg-[#111111] text-white font-sans antialiased selection:bg-[#FF9900] selection:text-[#111111] overflow-x-hidden">
+
+  <!-- PRELOADER -->
+  <div id="preloader" class="fixed inset-0 z-[100] bg-[#111111] flex flex-col items-center justify-center transition-opacity duration-500">
+    <div class="relative flex items-center justify-center">
+      <div class="w-20 h-20 rounded-full border-4 border-[#FF9900]/20 border-t-[#FF9900] animate-spin"></div>
+      <span class="absolute text-3xl">🍔</span>
+    </div>
+    <p class="mt-4 font-display tracking-widest text-2xl text-[#FF9900]">FRANS BURGER</p>
+  </div>
+
+  <!-- STICKY NAVBAR -->
+  <header id="navbar" class="sticky top-0 z-50 bg-[#111111]/90 backdrop-blur-md border-b border-white/10 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Chap taraf: Logo va Brend nomi -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-[#FF9900] to-[#E32636] flex items-center justify-center shadow-lg shadow-[#FF9900]/20 group-hover:scale-105 transition-transform">
+            <i data-lucide="flame" class="w-6 h-6 text-[#111111] fill-[#111111]"></i>
+          </div>
+          <div class="leading-none">
+            <span class="font-display text-3xl tracking-wider text-white">FRANS <span class="text-[#FF9900]">BURGER</span></span>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-gray-400">Premium Fast Food</p>
+          </div>
+        </a>
+
+        <!-- O'ng taraf: Desktop Menyu -->
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="#home" class="nav-link text-sm font-semibold text-gray-200 hover:text-[#FF9900] transition-colors">Bosh sahifa</a>
+          <a href="#menu" class="nav-link text-sm font-semibold text-gray-200 hover:text-[#FF9900] transition-colors">Menyu</a>
+          <a href="#about" class="nav-link text-sm font-semibold text-gray-200 hover:text-[#FF9900] transition-colors">Biz haqimizda</a>
+          <a href="#contact" class="nav-link text-sm font-semibold text-gray-200 hover:text-[#FF9900] transition-colors">Aloqa</a>
+        </nav>
+
+        <!-- Savat va Mobil Tugma -->
+        <div class="flex items-center gap-3">
+          <button
+            id="openCartBtn"
+            aria-label="Savatni ochish"
+            class="relative btn bg-[#1C1C1C] hover:bg-[#FF9900] text-white hover:text-[#111111] border border-white/10 hover:border-[#FF9900] rounded-xl px-4 h-11 flex items-center gap-2 transition-all duration-300 group"
+          >
+            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+            <span class="hidden sm:inline font-semibold text-sm">Savat</span>
+            <span
+              id="cartBadge"
+              class="badge bg-[#E32636] text-white border-none font-bold text-xs px-2 py-2.5 shadow-md"
+            >0</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button
+            id="mobileMenuBtn"
+            aria-label="Menyuni ochish"
+            class="md:hidden btn btn-ghost btn-square text-white hover:bg-white/10"
+          >
+            <i data-lucide="menu" id="menuIconOpen" class="w-6 h-6"></i>
+            <i data-lucide="x" id="menuIconClose" class="w-6 h-6 hidden"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-[#161616] border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#home" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold hover:bg-[#FF9900] hover:text-[#111111] transition-colors">Bosh sahifa</a>
+      <a href="#menu" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold hover:bg-[#FF9900] hover:text-[#111111] transition-colors">Menyu</a>
+      <a href="#about" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold hover:bg-[#FF9900] hover:text-[#111111] transition-colors">Biz haqimizda</a>
+      <a href="#contact" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold hover:bg-[#FF9900] hover:text-[#111111] transition-colors">Aloqa</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="relative overflow-hidden pt-10 pb-20 lg:pt-16 lg:pb-28">
+    <!-- Fon dekorativ nurlari -->
+    <div class="absolute -top-24 -left-24 w-96 h-96 bg-[#FF9900]/15 rounded-full blur-[120px] pointer-events-none"></div>
+    <div class="absolute bottom-0 right-0 w-[28rem] h-[28rem] bg-[#E32636]/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Chap taraf matnlar -->
+        <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-[#FF9900]/30 text-[#FF9900] text-xs sm:text-sm font-semibold">
+            <span class="w-2 h-2 rounded-full bg-[#E32636] animate-ping"></span>
+            100% Halol va Yangi Mahsulotlardan Tayyorlanadi
+          </div>
+
+          <h1 class="font-display text-6xl sm:text-7xl lg:text-8xl tracking-wide leading-[0.95] text-white">
+            HAQIQIY OLOVDA PISHGAN <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#FF9900] via-[#FFB84D] to-[#E32636]">
+              FRANS BURGER
+            </span>
+          </h1>
+
+          <p class="text-gray-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Suvli mol go‘shtidan kotletlar, eritilgan chedder pishlog‘i, yangi sabzavotlar va maxsus firmenniy sous — har bir tishlamida unutilmas lazzat. Issiq holida 30 daqiqada eshigingizgacha yetkazamiz!
+          </p>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a
+              href="#menu"
+              id="heroOrderBtn"
+              class="btn btn-lg w-full sm:w-auto bg-[#FF9900] hover:bg-[#e68a00] text-[#111111] border-none font-extrabold rounded-2xl px-8 shadow-xl shadow-[#FF9900]/25 hover:scale-105 transition-all"
+            >
+              <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+              Buyurtma berish
+            </a>
+            <a
+              href="#menu"
+              class="btn btn-lg w-full sm:w-auto bg-white/5 hover:bg-white/10 text-white border border-white/15 hover:border-[#FF9900] font-bold rounded-2xl px-8 transition-all"
+            >
+              Menyuni ko‘rish
+              <i data-lucide="arrow-down-right" class="w-5 h-5 text-[#FF9900]"></i>
+            </a>
+          </div>
+
+          <!-- Statistika -->
+          <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+            <div>
+              <p class="font-display text-3xl sm:text-4xl text-[#FF9900]">15,000+</p>
+              <p class="text-xs sm:text-sm text-gray-400">Mamnun mijozlar</p>
+            </div>
+            <div>
+              <p class="font-display text-3xl sm:text-4xl text-white">30 DAQ</p>
+              <p class="text-xs sm:text-sm text-gray-400">Tezkor yetkazish</p>
+            </div>
+            <div>
+              <p class="font-display text-3xl sm:text-4xl text-[#E32636]">4.9 ★</p>
+              <p class="text-xs sm:text-sm text-gray-400">Mijozlar bahosi</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- O'ng taraf Burger rasmi -->
+        <div class="lg:col-span-5 relative flex justify-center reveal">
+          <div class="relative w-full max-w-md lg:max-w-full">
+            <!-- Orqa aylana glow -->
+            <div class="absolute inset-4 rounded-full bg-gradient-to-tr from-[#FF9900]/30 to-[#E32636]/30 blur-2xl animate-pulse"></div>
+
+            <img
+              src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=900&q=85"
+              alt="FRANS BURGER Signature Burger"
+              class="relative z-10 w-full h-[360px] sm:h-[440px] object-cover rounded-[2rem] border-2 border-[#FF9900]/40 shadow-2xl hero-float"
+            />
+
+            <!-- Chegirma badge -->
+            <div class="absolute -top-4 -right-3 sm:-right-6 z-20 bg-[#E32636] text-white px-5 py-3 rounded-2xl shadow-xl rotate-6 border border-white/20">
+              <p class="text-xs uppercase font-bold tracking-wider">Hit Taom</p>
+              <p class="font-display text-2xl leading-none">DOUBLE CHEESE</p>
+            </div>
+
+            <!-- Narx badge -->
+            <div class="absolute -bottom-5 left-4 sm:left-6 z-20 bg-[#181818]/95 backdrop-blur-md border border-[#FF9900]/40 px-5 py-3 rounded-2xl shadow-xl flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-[#FF9900]/20 text-[#FF9900] flex items-center justify-center font-bold">
+                🔥
+              </div>
+              <div>
+                <p class="text-xs text-gray-400">Yangi pishgan</p>
+                <p class="font-bold text-white text-sm sm:text-base">35 000 so‘mdan</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAOMLAR MENYUSI SECTION -->
+  <section id="menu" class="py-20 bg-[#151515] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Sarlavha -->
+      <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+        <span class="text-[#FF9900] font-bold uppercase tracking-widest text-xs">Mazali Tanlov</span>
+        <h2 class="font-display text-5xl sm:text-6xl text-white mt-1">BIZNING <span class="text-[#FF9900]">MENYU</span></h2>
+        <p class="text-gray-400 text-sm sm:text-base mt-2">
+          Bo‘limlardan birini tanlang yoki sevimli taomingiz nomini yozib qidiring
+        </p>
+      </div>
+
+      <!-- KATEGORIYA BO'LIMLARI VA QIDIRUV PANELI -->
+      <div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-4 mb-10 reveal">
+        <!-- Kategoriya tugmalari -->
+        <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto pb-2 lg:pb-0 no-scrollbar">
+          <button data-category="all" class="category-btn active btn btn-sm sm:btn-md rounded-xl border-none font-bold whitespace-nowrap">
+            🍽 Barchasi
+          </button>
+          <button data-category="burgers" class="category-btn btn btn-sm sm:btn-md rounded-xl border border-white/10 bg-[#1E1E1E] text-gray-200 hover:bg-[#FF9900] hover:text-[#111111] font-bold whitespace-nowrap">
+            🍔 Burgerlar
+          </button>
+          <button data-category="hotdog" class="category-btn btn btn-sm sm:btn-md rounded-xl border border-white/10 bg-[#1E1E1E] text-gray-200 hover:bg-[#FF9900] hover:text-[#111111] font-bold whitespace-nowrap">
+            🌭 Hot-Dog & Lavash
+          </button>
+          <button data-category="pizza" class="category-btn btn btn-sm sm:btn-md rounded-xl border border-white/10 bg-[#1E1E1E] text-gray-200 hover:bg-[#FF9900] hover:text-[#111111] font-bold whitespace-nowrap">
+            🍕 Pizza
+          </button>
+          <button data-category="snacks" class="category-btn btn btn-sm sm:btn-md rounded-xl border border-white/10 bg-[#1E1E1E] text-gray-200 hover:bg-[#FF9900] hover:text-[#111111] font-bold whitespace-nowrap">
+            🍟 Sneklar
+          </button>
+          <button data-category="drinks" class="category-btn btn btn-sm sm:btn-md rounded-xl border border-white/10 bg-[#1E1E1E] text-gray-200 hover:bg-[#FF9900] hover:text-[#111111] font-bold whitespace-nowrap">
+            🥤 Ichimliklar
+          </button>
+        </div>
+
+        <!-- Qidiruv inputi -->
+        <div class="relative w-full lg:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Taom qidirish..."
+            class="input input-bordered w-full pl-10 bg-[#1E1E1E] border-white/10 focus:border-[#FF9900] text-white text-sm rounded-xl h-11"
+          />
+        </div>
+      </div>
+
+      <!-- MAHSULOTLAR GRIDI (Desktop: 4, Tablet: 2-3, Mobil: 1-2) -->
+      <div
+        id="productsGrid"
+        class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6"
+      >
+        <!-- JavaScript orqali to'ldiriladi -->
+      </div>
+
+      <!-- Hech narsa topilmasa -->
+      <div id="emptySearchState" class="hidden text-center py-16">
+        <p class="text-5xl mb-3">🔍</p>
+        <h3 class="text-xl font-bold text-white">Bunday taom topilmadi</h3>
+        <p class="text-gray-400 text-sm mt-1">Boshqa bo‘limni tanlang yoki qidiruv so‘zini o‘zgartiring.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- BIZ HAQIMIZDA SECTION -->
+  <section id="about" class="py-20 bg-[#111111] border-t border-white/5">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Chap taraf rasm -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative rounded-3xl overflow-hidden border border-white/10 shadow-2xl">
+            <img
+              src="https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=900&q=80"
+              alt="FRANS BURGER oshxonasi"
+              class="w-full h-[360px] object-cover hover:scale-105 transition-transform duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#111111] via-transparent to-transparent"></div>
+            <div class="absolute bottom-5 left-5 right-5 flex items-center justify-between">
+              <div>
+                <p class="font-display text-3xl text-[#FF9900]">FRANS BURGER</p>
+                <p class="text-xs text-gray-300">Sifat va lazzat uyg‘unligi</p>
+              </div>
+              <span class="badge bg-[#E32636] text-white border-none py-3 px-4 font-bold">100% HALOL</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- O'ng taraf matn va afzalliklar -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <span class="text-[#FF9900] font-bold uppercase tracking-widest text-xs">Biz Haqimizda</span>
+          <h2 class="font-display text-5xl sm:text-6xl text-white leading-none">
+            NEGA AYNAN <span class="text-[#FF9900]">FRANS BURGER?</span>
+          </h2>
+          <p class="text-gray-300 leading-relaxed text-sm sm:text-base">
+            <strong>FRANS BURGER</strong> — bu shunchaki tezkor ovqatlanish maskani emas, balki haqiqiy ta'm shinavandalari uchun yaratilgan zamonaviy fast-food brendi. Biz har kuni tongda yangi yopilgan bulochkalar, sarxil sabzavotlar va maxsus retsept asosida tayyorlangan go‘shtli kotletlardan foydalanamiz.
+          </p>
+
+          <!-- 3 ta Afzallik -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
+            <div class="p-5 rounded-2xl bg-[#181818] border border-white/10 hover:border-[#FF9900]/50 transition-all group">
+              <div class="w-12 h-12 rounded-xl bg-[#FF9900]/15 text-[#FF9900] flex items-center justify-center mb-4 group-hover:bg-[#FF9900] group-hover:text-[#111111] transition-colors">
+                <i data-lucide="award" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-bold text-white text-lg">Sifatli mahsulotlar</h3>
+              <p class="text-gray-400 text-xs mt-1.5 leading-relaxed">
+                Faqat tekshirilgan, halol va har kuni yangi keltiriladigan tabiiy masalliqlar.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#181818] border border-white/10 hover:border-[#E32636]/50 transition-all group">
+              <div class="w-12 h-12 rounded-xl bg-[#E32636]/15 text-[#E32636] flex items-center justify-center mb-4 group-hover:bg-[#E32636] group-hover:text-white transition-colors">
+                <i data-lucide="utensils" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-bold text-white text-lg">Mazali taomlar</h3>
+              <p class="text-gray-400 text-xs mt-1.5 leading-relaxed">
+                Oshpazlarimizning maxsus souslari bilan tayyorlanadigan takrorlanmas ta'm.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-[#181818] border border-white/10 hover:border-[#FF9900]/50 transition-all group">
+              <div class="w-12 h-12 rounded-xl bg-[#FF9900]/15 text-[#FF9900] flex items-center justify-center mb-4 group-hover:bg-[#FF9900] group-hover:text-[#111111] transition-colors">
+                <i data-lucide="zap" class="w-6 h-6"></i>
+              </div>
+              <h3 class="font-bold text-white text-lg">Tezkor xizmat</h3>
+              <p class="text-gray-400 text-xs mt-1.5 leading-relaxed">
+                Buyurtmangiz qabul qilingan zahoti tayyorlanadi va issiq holda yetkaziladi.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ALOQA VA FOOTER -->
+  <footer id="contact" class="bg-[#0B0B0B] border-t border-white/10 pt-16 pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-12 border-b border-white/10">
+        <!-- Brend -->
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-[#FF9900] flex items-center justify-center">
+              <i data-lucide="flame" class="w-6 h-6 text-[#111111] fill-[#111111]"></i>
+            </div>
+            <span class="font-display text-3xl tracking-wider text-white">FRANS <span class="text-[#FF9900]">BURGER</span></span>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed">
+            Shahar markazidagi eng mazali burgerlar, issiq pizzalar va krispi sneklar. Har kuni soat 10:00 dan 02:00 gacha xizmatingizdamiz.
+          </p>
+        </div>
+
+        <!-- Tezkor havolalar -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-white uppercase tracking-wider text-sm">Bo‘limlar</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li><a href="#home" class="hover:text-[#FF9900] transition-colors">Bosh sahifa</a></li>
+            <li><a href="#menu" class="hover:text-[#FF9900] transition-colors">Taomlar menyusi</a></li>
+            <li><a href="#about" class="hover:text-[#FF9900] transition-colors">Biz haqimizda</a></li>
+            <li><button id="footerCartLink" class="hover:text-[#FF9900] transition-colors">Savatni ochish</button></li>
+          </ul>
+        </div>
+
+        <!-- Aloqa ma'lumotlari -->
+        <div class="space-y-4">
+          <h4 class="font-bold text-white uppercase tracking-wider text-sm">Aloqa ma'lumotlari</h4>
+          <ul class="space-y-3 text-sm text-gray-300">
+            <li class="flex items-start gap-3">
+              <i data-lucide="map-pin" class="w-5 h-5 text-[#FF9900] shrink-0 mt-0.5"></i>
+              <span>Toshkent shahri, Amir Temur shoh ko‘chasi, 45-uy (Mo‘ljal: Markaziy maydon)</span>
+            </li>
+            <li>
+              <a href="tel:+998901234567" class="flex items-center gap-3 hover:text-[#FF9900] transition-colors">
+                <i data-lucide="phone-call" class="w-5 h-5 text-[#FF9900] shrink-0"></i>
+                <span>+998 (90) 123-45-67</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center gap-3 px-4 py-2.5 rounded-xl bg-white/5 hover:bg-[#FF9900] text-white hover:text-[#111111] font-semibold transition-all"
+              >
+                <i data-lucide="instagram" class="w-5 h-5"></i>
+                <span>@fransburger.uz</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-gray-500">
+        <p>© <span id="currentYear"></span> FRANS BURGER. Barcha huquqlar himoyalangan.</p>
+        <p>Tezkor yetkazib berish xizmati • 10:00 – 02:00</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER (YON TOMONDAN OCHILADIGAN SAVAT) -->
+  <div id="cartOverlay" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden opacity-0 transition-opacity duration-300"></div>
+
+  <aside
+    id="cartDrawer"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-[#161616] border-l border-white/10 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col"
+  >
+    <!-- Drawer Header -->
+    <div class="p-5 border-b border-white/10 flex items-center justify-between bg-[#111111]">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-6 h-6 text-[#FF9900]"></i>
+        <h3 class="font-display text-3xl tracking-wide text-white">SIZNING <span class="text-[#FF9900]">SAVATINGIZ</span></h3>
+      </div>
+      <button id="closeCartBtn" aria-label="Yopish" class="btn btn-sm btn-circle btn-ghost text-gray-400 hover:text-white">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Items -->
+    <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-5 space-y-4">
+      <!-- JavaScript orqali to'ldiriladi -->
+    </div>
+
+    <!-- Drawer Footer -->
+    <div id="cartFooter" class="p-5 border-t border-white/10 bg-[#111111] space-y-4 hidden">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-gray-400">
+          <span>Mahsulotlar soni:</span>
+          <span id="cartTotalCount" class="font-semibold text-white">0 ta</span>
+        </div>
+        <div class="flex justify-between text-gray-400">
+          <span>Yetkazib berish:</span>
+          <span class="text-emerald-400 font-semibold">Bepul</span>
+        </div>
+        <div class="flex justify-between text-lg font-extrabold text-white pt-2 border-t border-white/10">
+          <span>Jami summa:</span>
+          <span id="cartTotalPrice" class="text-[#FF9900]">0 so‘m</span>
+        </div>
+      </div>
+
+      <div class="flex gap-2">
+        <button
+          id="clearCartBtn"
+          class="btn bg-white/5 hover:bg-[#E32636] text-gray-300 hover:text-white border-none rounded-xl px-4"
+          title="Savatni tozalash"
+        >
+          <i data-lucide="trash-2" class="w-5 h-5"></i>
+        </button>
+        <button
+          id="checkoutBtn"
+          class="btn flex-1 bg-[#FF9900] hover:bg-[#e68a00] text-[#111111] border-none font-extrabold rounded-xl text-base shadow-lg shadow-[#FF9900]/20"
+        >
+          Buyurtma berish
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- BUYURTMA BERISH MODALI -->
+  <dialog id="orderModal" class="modal modal-bottom sm:modal-middle">
+    <div class="modal-box bg-[#181818] border border-white/15 text-white rounded-3xl p-6 sm:p-8 max-w-lg">
+      <button id="closeOrderModalBtn" class="btn btn-sm btn-circle btn-ghost absolute right-4 top-4 text-gray-400 hover:text-white">✕</button>
+
+      <!-- Forma qismi -->
+      <div id="orderFormWrapper">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-xl bg-[#FF9900]/20 text-[#FF9900] flex items-center justify-center">
+            <i data-lucide="truck" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <h3 class="font-display text-3xl tracking-wide text-white">BUYURTMANI <span class="text-[#FF9900]">RASMIYLASHTIRISH</span></h3>
+            <p class="text-xs text-gray-400">Ma'lumotlaringizni kiriting, operatorimiz tezda bog‘lanadi</p>
+          </div>
+        </div>
+
+        <form id="orderForm" class="space-y-4 mt-5" novalidate>
+          <div>
+            <label class="label text-xs font-semibold text-gray-300">Ism va familiya *</label>
+            <input
+              type="text"
+              id="customerName"
+              required
+              placeholder="Masalan: Jasur Karimov"
+              class="input input-bordered w-full bg-[#111111] border-white/15 focus:border-[#FF9900] text-white rounded-xl"
+            />
+            <p id="nameError" class="text-[#E32636] text-xs mt-1 hidden">Iltimos, ism va familiyangizni kiriting.</p>
+          </div>
+
+          <div>
+            <label class="label text-xs font-semibold text-gray-300">Telefon raqami *</label>
+            <input
+              type="tel"
+              id="customerPhone"
+              required
+              placeholder="+998 90 123 45 67"
+              class="input input-bordered w-full bg-[#111111] border-white/15 focus:border-[#FF9900] text-white rounded-xl"
+            />
+            <p id="phoneError" class="text-[#E32636] text-xs mt-1 hidden">Iltimos, to‘g‘ri telefon raqamini kiriting (kamida 9 ta raqam).</p>
+          </div>
+
+          <div>
+            <label class="label text-xs font-semibold text-gray-300">Yetkazib berish manzili *</label>
+            <input
+              type="text"
+              id="customerAddress"
+              required
+              placeholder="Tuman, ko‘cha, uy va xonadon raqami"
+              class="input input-bordered w-full bg-[#111111] border-white/15 focus:border-[#FF9900] text-white rounded-xl"
+            />
+            <p id="addressError" class="text-[#E32636] text-xs mt-1 hidden">Iltimos, yetkazib berish manzilini kiriting.</p>
+          </div>
+
+          <div>
+            <label class="label text-xs font-semibold text-gray-300">Qo‘shimcha izoh (ixtiyoriy)</label>
+            <textarea
+              id="customerNote"
+              rows="2"
+              placeholder="Masalan: Podyezd kodi 123, achchiq sous ko‘proq bo‘lsin..."
+              class="textarea textarea-bordered w-full bg-[#111111] border-white/15 focus:border-[#FF9900] text-white rounded-xl"
+            ></textarea>
+          </div>
+
+          <!-- Buyurtma xulosasi -->
+          <div class="p-4 rounded-2xl bg-[#111111] border border-white/10 flex items-center justify-between">
+            <span class="text-sm text-gray-400">To‘lanadigan jami summa:</span>
+            <span id="modalTotalAmount" class="font-extrabold text-lg text-[#FF9900]">0 so‘m</span>
+          </div>
+
+          <button
+            type="submit"
+            class="btn w-full bg-[#FF9900] hover:bg-[#e68a00] text-[#111111] border-none font-extrabold rounded-xl text-base h-12 shadow-lg shadow-[#FF9900]/25"
+          >
+            Buyurtmani tasdiqlash
+          </button>
+        </form>
+      </div>
+
+      <!-- Muvaffaqiyatli xabar qismi -->
+      <div id="orderSuccessWrapper" class="hidden text-center py-6 space-y-4">
+        <div class="w-20 h-20 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center mx-auto animate-bounce">
+          <i data-lucide="check-circle-2" class="w-12 h-12"></i>
+        </div>
+        <h3 class="font-display text-4xl text-white">BUYURTMA QABUL QILINDI!</h3>
+        <p id="successDetailsText" class="text-gray-300 text-sm leading-relaxed"></p>
+        <div class="p-4 rounded-2xl bg-[#111111] border border-[#FF9900]/30 text-xs text-gray-400">
+          Kuryerimiz 30 daqiqa ichida buyurtmangizni issiq holda yetkazib beradi.
+        </div>
+        <button
+          id="finishOrderBtn"
+          class="btn w-full bg-[#FF9900] hover:bg-[#e68a00] text-[#111111] border-none font-extrabold rounded-xl"
+        >
+          Ajoyib, rahmat!
+        </button>
+      </div>
+    </div>
+    <form method="dialog" class="modal-backdrop">
+      <button>close</button>
+    </form>
+  </dialog>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastContainer" class="toast toast-bottom toast-start z-[60] pointer-events-none"></div>
+
+  <!-- Custom Script -->
+  <script src="./index.js"></script>
+</body>
+</html>

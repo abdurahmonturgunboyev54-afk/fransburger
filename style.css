@@ -1,0 +1,113 @@
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #111111;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #333333;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ff9900;
+}
+
+/* Hide scrollbar for horizontal category tabs on mobile */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Hero Floating Burger Animation */
+@keyframes floatBurger {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1deg);
+  }
+}
+
+.hero-float {
+  animation: floatBurger 4.5s ease-in-out infinite;
+}
+
+/* Active Category Tab */
+.category-btn.active {
+  background-color: #ff9900 !important;
+  color: #111111 !important;
+  box-shadow: 0 8px 20px -4px rgba(255, 153, 0, 0.45);
+}
+
+/* Product Card Hover & Entrance Animations */
+.product-card {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.35s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(255, 153, 0, 0.55);
+  box-shadow: 0 20px 35px -15px rgba(255, 153, 0, 0.22);
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.09);
+}
+
+.product-img {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Button Press Micro-interaction */
+.btn-add-cart:active {
+  transform: scale(0.95);
+}
+
+/* Scroll Reveal Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Card Stagger Fade-in */
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-animate {
+  animation: cardFadeIn 0.4s ease forwards;
+}
+
+/* Navbar Scrolled State */
+#navbar.scrolled {
+  background-color: rgba(11, 11, 11, 0.96);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.8);
+}
